@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th12 04, 2026 lúc 01:36 PM
+-- Thời gian đã tạo: Th12 04, 2026 lúc 01:41 PM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.0.30
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Cơ sở dữ liệu: `hoian_db`
 --
+CREATE DATABASE IF NOT EXISTS `hoian_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `hoian_db`;
 
 -- --------------------------------------------------------
 
@@ -27,12 +29,13 @@ SET time_zone = "+00:00";
 -- Cấu trúc bảng cho bảng `categories`
 --
 
-CREATE TABLE `categories` (
-  `id` int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS `categories` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL,
   `type` varchar(20) NOT NULL,
-  `description` varchar(255) NOT NULL DEFAULT ''
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `description` varchar(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `categories`
@@ -51,16 +54,18 @@ INSERT INTO `categories` (`id`, `name`, `type`, `description`) VALUES
 -- Cấu trúc bảng cho bảng `culture_posts`
 --
 
-CREATE TABLE `culture_posts` (
-  `id` int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS `culture_posts` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `cat_id` int(11) NOT NULL,
   `title` varchar(150) NOT NULL,
   `summary` varchar(300) NOT NULL,
   `address` varchar(255) NOT NULL DEFAULT '',
   `image` varchar(255) NOT NULL DEFAULT '',
   `is_featured` tinyint(1) NOT NULL DEFAULT 0,
-  `status` tinyint(1) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id`),
+  KEY `cat_id` (`cat_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `culture_posts`
@@ -77,8 +82,8 @@ INSERT INTO `culture_posts` (`id`, `cat_id`, `title`, `summary`, `address`, `ima
 -- Cấu trúc bảng cho bảng `places`
 --
 
-CREATE TABLE `places` (
-  `id` int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS `places` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `cat_id` int(11) NOT NULL,
   `title` varchar(150) NOT NULL,
   `summary` varchar(300) NOT NULL,
@@ -86,8 +91,10 @@ CREATE TABLE `places` (
   `open_hours` varchar(100) NOT NULL DEFAULT '',
   `image` varchar(255) NOT NULL DEFAULT '',
   `is_featured` tinyint(1) NOT NULL DEFAULT 0,
-  `status` tinyint(1) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id`),
+  KEY `cat_id` (`cat_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `places`
@@ -106,12 +113,14 @@ INSERT INTO `places` (`id`, `cat_id`, `title`, `summary`, `address`, `open_hours
 -- Cấu trúc bảng cho bảng `place_images`
 --
 
-CREATE TABLE `place_images` (
-  `id` int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS `place_images` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `place_id` int(11) NOT NULL,
   `image` varchar(255) NOT NULL,
-  `status` tinyint(1) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id`),
+  KEY `place_id` (`place_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `place_images`
@@ -127,15 +136,18 @@ INSERT INTO `place_images` (`id`, `place_id`, `image`, `status`) VALUES
 -- Cấu trúc bảng cho bảng `reviews`
 --
 
-CREATE TABLE `reviews` (
-  `id` int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS `reviews` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `rate` int(100) NOT NULL,
   `content` varchar(100) NOT NULL,
   `date` date NOT NULL,
   `user_id` int(100) NOT NULL,
   `place_id` int(100) NOT NULL,
-  `status` tinyint(1) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id`),
+  KEY `reviews_ibfk_1` (`place_id`),
+  KEY `user_id` (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `reviews`
@@ -151,8 +163,8 @@ INSERT INTO `reviews` (`id`, `rate`, `content`, `date`, `user_id`, `place_id`, `
 -- Cấu trúc bảng cho bảng `users`
 --
 
-CREATE TABLE `users` (
-  `id` int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
   `password` varchar(100) NOT NULL,
   `full_name` varchar(100) NOT NULL,
@@ -161,8 +173,10 @@ CREATE TABLE `users` (
   `address` varchar(255) NOT NULL DEFAULT '',
   `role` varchar(20) NOT NULL DEFAULT 'user',
   `status` tinyint(1) NOT NULL DEFAULT 1,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `users`
@@ -173,92 +187,6 @@ INSERT INTO `users` (`id`, `username`, `password`, `full_name`, `email`, `phone`
 (2, 'phong', '123456', 'Lê Nhật Phong', 'phong@hoian.local', '0905333444', 'Quảng Nam', 'user', 1, '2026-12-04 05:42:02'),
 (3, 'lanh', '123456', 'Trần Kim Lanh', 'lanh@hoian.local', '0905555666', 'Quảng Nam', 'user', 1, '2026-12-04 05:42:02'),
 (4, 'khach_khoa', '123456', 'Tài khoản tạm khóa', 'khoa@hoian.local', '0905777888', 'Hội An', 'user', 0, '2026-12-04 05:42:02');
-
---
--- Chỉ mục cho các bảng đã đổ
---
-
---
--- Chỉ mục cho bảng `categories`
---
-ALTER TABLE `categories`
-  ADD PRIMARY KEY (`id`);
-
---
--- Chỉ mục cho bảng `culture_posts`
---
-ALTER TABLE `culture_posts`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `cat_id` (`cat_id`);
-
---
--- Chỉ mục cho bảng `places`
---
-ALTER TABLE `places`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `cat_id` (`cat_id`);
-
---
--- Chỉ mục cho bảng `place_images`
---
-ALTER TABLE `place_images`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `place_id` (`place_id`);
-
---
--- Chỉ mục cho bảng `reviews`
---
-ALTER TABLE `reviews`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `reviews_ibfk_1` (`place_id`),
-  ADD KEY `user_id` (`user_id`);
-
---
--- Chỉ mục cho bảng `users`
---
-ALTER TABLE `users`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `username` (`username`);
-
---
--- AUTO_INCREMENT cho các bảng đã đổ
---
-
---
--- AUTO_INCREMENT cho bảng `categories`
---
-ALTER TABLE `categories`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
--- AUTO_INCREMENT cho bảng `culture_posts`
---
-ALTER TABLE `culture_posts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT cho bảng `places`
---
-ALTER TABLE `places`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
--- AUTO_INCREMENT cho bảng `place_images`
---
-ALTER TABLE `place_images`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
-
---
--- AUTO_INCREMENT cho bảng `reviews`
---
-ALTER TABLE `reviews`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
-
---
--- AUTO_INCREMENT cho bảng `users`
---
-ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Các ràng buộc cho các bảng đã đổ
