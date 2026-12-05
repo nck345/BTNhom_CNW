@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th12 04, 2026 lúc 01:41 PM
+-- Thời gian đã tạo: Th12 05, 2026 lúc 07:50 AM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.0.30
 
@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS `categories` (
   `type` varchar(20) NOT NULL,
   `description` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `categories`
@@ -46,7 +46,8 @@ INSERT INTO `categories` (`id`, `name`, `type`, `description`) VALUES
 (2, 'Chùa và Đình', 'place', 'Công trình tín ngưỡng và biểu tượng giao thoa văn hóa'),
 (3, 'Làng nghề truyền thống', 'culture', 'Làng gốm, làng mộc và làng rau lâu đời quanh Hội An'),
 (4, 'Văn hóa và Lễ hội', 'culture', 'Các sinh hoạt văn hóa dân gian và lễ hội đêm rằm'),
-(5, 'Ẩm thực phố cổ', 'culture', 'Các món ăn đặc trưng gắn với đời sống người dân Hội An');
+(5, 'Ẩm thực phố cổ', 'culture', 'Các món ăn đặc trưng gắn với đời sống người dân Hội An'),
+(6, 'test', 'place', 'ffff');
 
 -- --------------------------------------------------------
 
@@ -94,7 +95,7 @@ CREATE TABLE IF NOT EXISTS `places` (
   `status` tinyint(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
   KEY `cat_id` (`cat_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `places`
@@ -105,7 +106,8 @@ INSERT INTO `places` (`id`, `cat_id`, `title`, `summary`, `address`, `open_hours
 (2, 1, 'Nhà cổ Tấn Ký', 'Ngôi nhà cổ hơn 200 năm tuổi lưu giữ nét kiến trúc kết hợp giữa Việt, Hoa và Nhật qua nhiều thế hệ.', '101 Nguyễn Thái Học, Phường Minh An, Hội An', '08:30 - 17:45', '', 1, 1),
 (3, 1, 'Hội quán Phúc Kiến', 'Công trình kiến trúc rực rỡ của cộng đồng người Hoa với không gian thờ Thiên Hậu Thánh Mẫu.', '46 Trần Phú, Phường Minh An, Hội An', '07:00 - 17:00', '', 1, 1),
 (4, 1, 'TEST 1796374348816', 'Da sua', 'Hoi An', '', '', 0, 0),
-(5, 1, 'TEST 1796386704088', 'Da sua', 'Hoi An', '', '', 0, 0);
+(5, 1, 'TEST 1796386704088', 'Da sua', 'Hoi An', '', '', 0, 0),
+(6, 1, 'a', '123456', '123456', '10:00 - 13:00', '', 0, 1);
 
 -- --------------------------------------------------------
 
@@ -140,22 +142,31 @@ CREATE TABLE IF NOT EXISTS `reviews` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `rate` int(100) NOT NULL,
   `content` varchar(100) NOT NULL,
-  `date` date NOT NULL,
+  `date` datetime NOT NULL DEFAULT current_timestamp(),
   `user_id` int(100) NOT NULL,
   `place_id` int(100) NOT NULL,
   `status` tinyint(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
   KEY `reviews_ibfk_1` (`place_id`),
   KEY `user_id` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `reviews`
 --
 
 INSERT INTO `reviews` (`id`, `rate`, `content`, `date`, `user_id`, `place_id`, `status`) VALUES
-(1, 5, 'Rat dep', '2026-12-04', 2, 4, 1),
-(2, 5, 'Da sua', '2026-12-04', 2, 5, 0);
+(1, 5, 'Rat dep', '2026-12-04 00:00:00', 2, 4, 1),
+(2, 5, 'Da sua', '2026-12-04 00:00:00', 2, 5, 1),
+(3, 5, 'test', '2026-12-05 00:00:00', 1, 2, 1),
+(4, 5, 'hello world', '2026-12-05 00:00:00', 1, 2, 1),
+(5, 5, 'ee', '2026-12-05 00:00:00', 2, 2, 0),
+(6, 5, 'dd', '2026-12-05 00:00:00', 3, 2, 1),
+(7, 5, 'dd', '2026-12-05 00:00:00', 1, 2, 1),
+(8, 5, 'dd', '2026-12-05 00:00:00', 1, 2, 1),
+(9, 5, '1111', '2026-12-05 00:00:00', 1, 2, 1),
+(10, 5, 'dd', '2026-12-05 13:44:59', 1, 2, 1),
+(11, 5, '1234', '2026-12-05 13:45:23', 2, 2, 1);
 
 -- --------------------------------------------------------
 
