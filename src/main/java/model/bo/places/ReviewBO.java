@@ -16,6 +16,15 @@ public class ReviewBO {
 		return acc != null && "admin".equals(acc.getRole());
 	}
 	
+	public boolean setStatus(Acc_bean acc, int id, boolean status) {
+		Review old = reviewDAO.getById(id);
+		if (!isAdmin(acc) || old == null) {
+			return false;
+		}
+		old.setStatus(status);
+		return reviewDAO.update(id, old);
+	}
+	
 	private boolean isValid(Review review) {
 		return review.getRate() >= 1 && review.getRate() <= 5
 				&& review.getContent() != null
