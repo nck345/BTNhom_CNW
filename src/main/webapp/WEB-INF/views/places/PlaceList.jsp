@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -40,7 +41,7 @@
 						<c:choose>
 							<c:when test="${not empty p.image}">
 								<img class="card-img" alt="<c:out value='${p.title}'/>"
-									src="${pageContext.request.contextPath}/assets/images/<c:out value='${p.image}'/>">
+									src="${pageContext.request.contextPath}/${fn:startsWith(p.image, 'assets/') ? p.image : 'assets/images/'.concat(p.image)}">
 							</c:when>
 							<c:otherwise>
 								<div class="card-img card-ph"><c:out value="${p.title}"/></div>

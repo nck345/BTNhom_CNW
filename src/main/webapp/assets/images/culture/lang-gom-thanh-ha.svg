@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6EAD5"/>
+      <stop offset="100%" stop-color="#E7CFA8"/>
+    </linearGradient>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C86D44"/>
+      <stop offset="100%" stop-color="#8C3F23"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <ellipse cx="400" cy="415" rx="230" ry="38" fill="#5A3E31"/>
+  <ellipse cx="400" cy="405" rx="215" ry="32" fill="#7C5846"/>
+  <ellipse cx="400" cy="400" rx="165" ry="22" fill="#B69374"/>
+  <!-- Main terracotta vase on potter's wheel -->
+  <path d="M335 160 C335 140, 465 140, 465 160 C465 182, 442 195, 448 220 C470 250, 488 300, 455 365 C440 390, 360 390, 345 365 C312 300, 330 250, 352 220 C358 195, 335 182, 335 160 Z" fill="url(#clay)" stroke="#5E2815" stroke-width="4"/>
+  <ellipse cx="400" cy="160" rx="64" ry="14" fill="#A04B2B" stroke="#5E2815" stroke-width="4"/>
+  <ellipse cx="400" cy="160" rx="46" ry="9" fill="#5E2815"/>
+  <!-- Decorative bands -->
+  <path d="M342 265 Q400 282 458 265" fill="none" stroke="#EBC49F" stroke-width="4" opacity="0.85"/>
+  <path d="M336 290 Q400 308 464 290" fill="none" stroke="#EBC49F" stroke-width="3" opacity="0.7"/>
+  <!-- Side small clay pots -->
+  <path d="M135 305 C135 292, 205 292, 205 305 C215 335, 222 370, 200 398 L140 398 C118 370, 125 335, 135 305 Z" fill="#B85C38" stroke="#5E2815" stroke-width="3"/>
+  <ellipse cx="170" cy="305" rx="35" ry="8" fill="#8C3F23" stroke="#5E2815" stroke-width="3"/>
+  <path d="M595 295 C595 280, 675 280, 675 295 C690 330, 695 372, 670 402 L600 402 C575 372, 580 330, 595 295 Z" fill="#B85C38" stroke="#5E2815" stroke-width="3"/>
+  <ellipse cx="635" cy="295" rx="40" ry="9" fill="#8C3F23" stroke="#5E2815" stroke-width="3"/>
+</svg>

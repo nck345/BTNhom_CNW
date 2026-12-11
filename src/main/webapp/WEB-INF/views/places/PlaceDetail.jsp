@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -25,7 +26,7 @@
 				<c:forEach var="i" items="${images}">
 					<div class="card">
 						<img class="card-img" alt="<c:out value='${place.title}'/>"
-							src="${pageContext.request.contextPath}/assets/images/<c:out value='${i.image}'/>">
+							src="${pageContext.request.contextPath}/${fn:startsWith(i.image, 'assets/') ? i.image : 'assets/images/'.concat(i.image)}">
 					</div>
 				</c:forEach>
 			</div>

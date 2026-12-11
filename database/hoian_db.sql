@@ -66,16 +66,72 @@ CREATE TABLE IF NOT EXISTS `culture_posts` (
   `status` tinyint(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
   KEY `cat_id` (`cat_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `culture_posts`
 --
 
 INSERT INTO `culture_posts` (`id`, `cat_id`, `title`, `summary`, `address`, `image`, `is_featured`, `status`) VALUES
-(1, 4, 'Đêm rằm phố cổ Hội An', 'Không gian thắp sáng bằng hàng nghìn chiếc đèn lồng thủ công dọc theo các tuyến phố đi bộ bên sông Hoài.', 'Khu phố cổ Hội An, Phường Minh An', '', 1, 1),
-(2, 3, 'Làng gốm Thanh Hà', 'Làng nghề thủ công bên sông Thu Bồn nổi tiếng với sản phẩm gốm đất nung mộc mạc làm bằng bàn xoay tay.', 'Phường Thanh Hà, Thành phố Hội An', '', 1, 1),
-(3, 5, 'Cao lầu phố cổ', 'Món sợi truyền thống ăn kèm thịt xá xíu, rau sống Trà Quế và bánh tráng giòn đặc trưng của Hội An.', 'Các tuyến phố Trần Phú, Phan Châu Trinh, Hội An', '', 1, 1);
+(1, 4, 'Đêm rằm phố cổ Hội An', 'Không gian thắp sáng bằng hàng nghìn chiếc đèn lồng thủ công dọc theo các tuyến phố đi bộ bên sông Hoài.', 'Khu phố cổ Hội An, Phường Minh An', 'assets/images/culture/dem-ram-hoi-an.jpg', 1, 1),
+(2, 3, 'Làng gốm Thanh Hà', 'Làng nghề thủ công bên sông Thu Bồn nổi tiếng với sản phẩm gốm đất nung mộc mạc làm bằng bàn xoay tay.', 'Phường Thanh Hà, Thành phố Hội An', 'assets/images/culture/lang-gom-thanh-ha.svg', 1, 1),
+(3, 5, 'Cao lầu phố cổ', 'Món sợi truyền thống ăn kèm thịt xá xíu, rau sống Trà Quế và bánh tráng giòn đặc trưng của Hội An.', 'Các tuyến phố Trần Phú, Phan Châu Trinh, Hội An', 'assets/images/culture/cao-lau-hoi-an.jpg', 1, 1),
+(4, 3, 'Làng rau Trà Quế', 'Làng nghề trồng rau hữu cơ truyền thống nổi tiếng với hương vị thơm đặc trưng, kết hợp trải nghiệm làm nông cùng người dân địa phương.', 'Xã Cẩm Hà, Thành phố Hội An', 'assets/images/culture/lang-rau-tra-que.jpg', 0, 1),
+(5, 5, 'Mỳ Quảng và Bánh mì Hội An', 'Hương vị ẩm thực dân dã đặc trưng với sợi mì mềm, nước dùng đậm đà và ổ bánh mì giòn thơm nổi tiếng phố cổ.', 'Đường Phan Châu Trinh và Trần Phú, Hội An', 'assets/images/culture/my-quang-banh-mi.jpg', 0, 1),
+(6, 4, 'Hát bài chòi dân gian', 'Loại hình nghệ thuật diễn xướng dân gian truyền thống diễn ra vào mỗi tối tại khu vực bờ sông Hoài và vòng xoay An Hội.', 'Công viên Kazik và bờ sông Hoài, Hội An', 'assets/images/culture/hat-bai-choi.jpg', 0, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `contacts`
+--
+
+CREATE TABLE IF NOT EXISTS `contacts` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) DEFAULT NULL,
+  `full_name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `subject` varchar(150) NOT NULL,
+  `message` varchar(500) NOT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `contacts`
+--
+
+INSERT INTO `contacts` (`id`, `user_id`, `full_name`, `email`, `subject`, `message`, `status`, `created_at`) VALUES
+(1, 3, 'Trần Kim Lanh', 'lanh@hoian.local', 'Đề xuất thêm lịch trình buổi tối', 'Nên bổ sung thêm gợi ý tham quan chợ đêm Nguyễn Hoàng và thả hoa đăng trên sông Hoài.', 1, '2026-12-05 08:30:00'),
+(2, 3, 'Trần Kim Lanh', 'lanh@hoian.local', 'Hỏi thông tin vé tham quan làng gốm', 'Xin hỏi giờ mở cửa mới nhất của Làng gốm Thanh Hà vào cuối tuần.', 0, '2026-12-06 09:15:00'),
+(3, NULL, 'Nguyễn Minh Anh', 'minhanh@example.com', 'Góp ý hình ảnh ẩm thực', 'Trang văn hóa ẩm thực hiển thị rõ nét, mong nhóm bổ sung thêm địa chỉ các quán cao lầu lâu đời.', 0, '2026-12-07 14:20:00');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `favorites`
+--
+
+CREATE TABLE IF NOT EXISTS `favorites` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `place_id` int(11) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_user_place` (`user_id`,`place_id`),
+  KEY `place_id` (`place_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `favorites`
+--
+
+INSERT INTO `favorites` (`id`, `user_id`, `place_id`, `created_at`) VALUES
+(1, 2, 1, '2026-12-05 10:00:00'),
+(2, 3, 1, '2026-12-05 10:05:00'),
+(3, 3, 2, '2026-12-05 10:10:00');
 
 -- --------------------------------------------------------
 
@@ -102,9 +158,9 @@ CREATE TABLE IF NOT EXISTS `places` (
 --
 
 INSERT INTO `places` (`id`, `cat_id`, `title`, `summary`, `address`, `open_hours`, `image`, `is_featured`, `status`) VALUES
-(1, 2, 'Chùa Cầu Hội An', 'Công trình cầu mái ngói bắc qua lạch nước nhỏ gắn liền với lịch sử giao thương thế kỷ 17 tại phố cổ.', 'Đầu đường Nguyễn Thị Minh Khai, Phường Minh An, Hội An', '07:00 - 21:00', '', 1, 1),
-(2, 1, 'Nhà cổ Tấn Ký', 'Ngôi nhà cổ hơn 200 năm tuổi lưu giữ nét kiến trúc kết hợp giữa Việt, Hoa và Nhật qua nhiều thế hệ.', '101 Nguyễn Thái Học, Phường Minh An, Hội An', '08:30 - 17:45', '', 1, 1),
-(3, 1, 'Hội quán Phúc Kiến', 'Công trình kiến trúc rực rỡ của cộng đồng người Hoa với không gian thờ Thiên Hậu Thánh Mẫu.', '46 Trần Phú, Phường Minh An, Hội An', '07:00 - 17:00', '', 1, 1),
+(1, 2, 'Chùa Cầu Hội An', 'Công trình cầu mái ngói bắc qua lạch nước nhỏ gắn liền với lịch sử giao thương thế kỷ 17 tại phố cổ.', 'Đầu đường Nguyễn Thị Minh Khai, Phường Minh An, Hội An', '07:00 - 21:00', 'assets/images/places/chua-cau.jpg', 1, 1),
+(2, 1, 'Nhà cổ Tấn Ký', 'Ngôi nhà cổ hơn 200 năm tuổi lưu giữ nét kiến trúc kết hợp giữa Việt, Hoa và Nhật qua nhiều thế hệ.', '101 Nguyễn Thái Học, Phường Minh An, Hội An', '08:30 - 17:45', 'assets/images/places/nha-co-tan-ky.jpg', 1, 1),
+(3, 1, 'Hội quán Phúc Kiến', 'Công trình kiến trúc rực rỡ của cộng đồng người Hoa với không gian thờ Thiên Hậu Thánh Mẫu.', '46 Trần Phú, Phường Minh An, Hội An', '07:00 - 17:00', 'assets/images/places/hoi-quan-phuc-kien.jpg', 1, 1),
 (4, 1, 'TEST 1796374348816', 'Da sua', 'Hoi An', '', '', 0, 0),
 (5, 1, 'TEST 1796386704088', 'Da sua', 'Hoi An', '', '', 0, 0),
 (6, 1, 'a', '123456', '123456', '10:00 - 13:00', '', 0, 1);
@@ -122,7 +178,7 @@ CREATE TABLE IF NOT EXISTS `place_images` (
   `status` tinyint(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
   KEY `place_id` (`place_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `place_images`
@@ -130,7 +186,10 @@ CREATE TABLE IF NOT EXISTS `place_images` (
 
 INSERT INTO `place_images` (`id`, `place_id`, `image`, `status`) VALUES
 (1, 4, 'test.jpg', 0),
-(2, 5, 'test.jpg', 0);
+(2, 5, 'test.jpg', 0),
+(3, 1, 'assets/images/places/chua-cau.jpg', 1),
+(4, 2, 'assets/images/places/nha-co-tan-ky.jpg', 1),
+(5, 3, 'assets/images/places/hoi-quan-phuc-kien.jpg', 1);
 
 -- --------------------------------------------------------
 
@@ -204,10 +263,23 @@ INSERT INTO `users` (`id`, `username`, `password`, `full_name`, `email`, `phone`
 --
 
 --
+-- Các ràng buộc cho bảng `contacts`
+--
+ALTER TABLE `contacts`
+  ADD CONSTRAINT `contacts_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL;
+
+--
 -- Các ràng buộc cho bảng `culture_posts`
 --
 ALTER TABLE `culture_posts`
   ADD CONSTRAINT `culture_posts_ibfk_1` FOREIGN KEY (`cat_id`) REFERENCES `categories` (`id`);
+
+--
+-- Các ràng buộc cho bảng `favorites`
+--
+ALTER TABLE `favorites`
+  ADD CONSTRAINT `favorites_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `favorites_ibfk_2` FOREIGN KEY (`place_id`) REFERENCES `places` (`id`) ON DELETE CASCADE;
 
 --
 -- Các ràng buộc cho bảng `places`
